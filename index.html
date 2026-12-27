@@ -11,6 +11,8 @@ dialog{width:460px;border:0;border-radius:16px;padding:26px;color:inherit}dialog
 .locale{position:relative;display:flex;gap:12px;align-items:center}.locale summary{list-style:none;padding:9px;display:flex;align-items:center;gap:7px}.locale summary::-webkit-details-marker{display:none}.locale img{width:21px;height:15px;object-fit:cover;border-radius:2px}.locale section{position:absolute;top:100%;right:0;width:260px;padding:7px;background:white;color:#39291c;box-shadow:0 12px 32px #36261930;border-radius:10px;z-index:5;max-height:50vh;overflow:auto}.locale button{display:grid;width:100%;grid-template-columns:24px 42px auto;gap:6px;text-align:left;align-items:center}.locale button:hover:enabled{background:#f5ebdf}.locale section p{margin:8px}.bar{gap:6px}.locale span{font-weight:bold}.bar>div:last-child{display:flex;align-items:center;gap:12px}@media(max-width:740px){.bar>div:last-child{width:100%;justify-content:space-between}.bar>span{width:100%;text-align:center}.locale section{left:0;right:auto}.bar{gap:0}.locale{gap:4px}.locale summary{padding-left:0}.bar>div:last-child{gap:2px}}
 footer{display:block;margin:48px 0 0;padding:0;background:#f9f2ec;border:0;font-size:14px}footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;padding-block:10px;padding-right:max(4%,80px)}footer button{padding:11px 0;font-weight:400}footer button:hover:enabled{background:none;text-decoration:underline;text-underline-offset:4px}footer strong{max-width:100%}@media(min-width:721px) and (max-width:1030px){footer{font-size:13px}footer .wrap{column-gap:16px}}@media(max-width:720px){footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:20px 4% 70px}footer strong{grid-column:1/-1;margin-bottom:6px}footer button{text-align:left;min-height:44px}}@media(max-width:350px){footer{font-size:13px}}
 .tour{width:500px;padding:22px}.tour fieldset{border:1px solid #ded4c7;border-radius:10px;padding:0 12px;margin:12px 0;min-width:0}.tour legend{font-weight:600;padding:0 6px}.tour label{display:flex;align-items:center;gap:10px;padding:9px 2px;margin:0;cursor:pointer}.tour label+label{border-top:1px solid #eee6dc}.tour label:has(:checked){font-weight:650;color:#673816}.tour input{width:17px;height:17px;accent-color:#754427;margin:0}.tour label span{margin-left:auto}.tour p{font-size:14px;margin:0 0 8px}.tour .line{padding:5px 0}.tour .cta{margin-top:8px}.tour .row:first-child{margin-bottom:8px}.tour .row h2{font-size:25px}@media(max-width:420px){.tour{padding:14px;width:96%;max-width:96%}.tour .row h2{font-size:21px}.tour label{padding:10px 0}.tour fieldset{margin:9px 0}.tour .row:first-child button{padding:6px}}
+dialog.winter{width:740px;padding:0;background:#f8e8d2;color:#412b1e;max-width:94vw}dialog.winter::backdrop{background:#26190fa6}.offer{display:grid;grid-template-columns:47% 53%;text-align:center}.offer img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}.offer section{padding:44px 22px 32px;align-self:center;background:radial-gradient(ellipse at center,#fff9ee,transparent 74%)}.offer h2{font:normal 58px/.98 Georgia;margin:16px 0;color:#513522;letter-spacing:-.05em}.offer p{font-size:17px;line-height:1.6;margin:16px 0;color:inherit}.offer strong{letter-spacing:.06em;border-bottom:1px dashed}.offer .cta{background:#563420;color:white;width:auto;padding-inline:28px;margin:0}.offer small{display:block;margin-top:12px}.dismiss{position:absolute;right:10px;top:10px;background:#fff9ee;border-radius:50%;font-size:23px;padding:0;width:36px;height:36px}.flake{font-size:28px;color:#985f32}.code{display:flex;gap:6px;margin:10px 0}.code input{min-width:0}.code button{background:#efe2cf}.tour #couponMsg{color:#654424;margin:3px 0}.tour #couponMsg:empty{display:none}
+@media(max-width:620px){.offer{display:block}.offer img{height:clamp(145px,32vh,300px);display:block;object-position:center 65%}.offer section{padding:16px 12px 22px}.offer h2{font-size:46px;margin:8px 0}.offer p{font-size:16px;margin:10px 0}.offer .flake{font-size:20px}}
 </style><!-- Flag icons
 The MIT License (MIT)
 
@@ -45,7 +47,7 @@ const themes={'Scents':['#623b26','#f2d8b9','Georgia'],'Botanical':['#254d3a','#
 const initial={name:'Scent Demo',city:'Dubai',email:'hello@example.com',title:'A quieter kind of luxury.',message:'Discover scented wax melts for slow evenings, reed diffusers for home and a little fragrance for the road.',theme:'Scents',layout:'Classic',a:'#623b26',b:'#f2d8b9',font:'Georgia',rate:'15',pickup:'Yes',pay:'Cash on delivery',policy:'Contact us within 14 days to request a return of an unopened item.',currency:'AED'}
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),key='scent-demo-v1'
 let state=JSON.parse(sessionStorage.getItem(key)||'null')||{s:initial,cart:[0,0,0,0,0,0],saved:[],orders:[]},s=state.s,d,step=0,slide=0,filter=-1,area='',query=''
-const save=()=>sessionStorage.setItem(key,JSON.stringify(state)),btn=(label,action,cls='')=>`<button type="button" class="${cls}" onclick="${action}">${label}</button>`,money=(n,c=area?s.currency:currency())=>c+' '+(n*rates[c][0]/rates[s.currency][0]).toLocaleString('en-US',{maximumFractionDigits:c==='JPY'?0:2}),count=()=>state.cart.reduce((a,b)=>a+b),cat=i=>cats[i>>1],photo=i=>`<img src="${i}.jpg" alt="${items[i][0]}">`
+const save=()=>sessionStorage.setItem(key,JSON.stringify(state)),btn=(label,action,cls='')=>`<button type="button" class="${cls}" onclick="${action}">${label}</button>`,money=(n,c=area?s.currency:currency())=>c+' '+(c===s.currency?n:n*rates[c][0]/rates[s.currency][0]).toLocaleString('en-US',{minimumFractionDigits:c===s.currency&&!Number.isInteger(n)?2:0,maximumFractionDigits:c==='JPY'?0:2}),count=()=>state.cart.reduce((a,b)=>a+b),cat=i=>cats[i>>1],photo=i=>`<img src="${i}.jpg" alt="${items[i][0]}">`
 function colors(v){const ink=h=>{let [r,g,b]=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.18?'#27190f':'white'}
 return `--a:${v.a};--b:${v.b};--font:${v.font};--text:${ink(v.b)};--ink:${ink(v.a)}`}
 function hero(v,n=0){let i=[3,0,4][n],rail=['Marketplace','Magazine'].includes(v.layout)
@@ -57,7 +59,7 @@ app.innerHTML=`<div class="bar"><span>Interactive demo &nbsp; · &nbsp; No live 
 if(id)panel();else cards();if(id && innerWidth<721)document.querySelector("main").scrollIntoView();else scrollTo(0,0)}
 function cards(){document.querySelector('main').innerHTML=items.map(([name,price,desc,type],i)=>(filter<0||filter===i>>1||filter===3&&state.saved.includes(i))&&[name,desc,type,cat(i)].join(' ').toLowerCase().includes(query.toLowerCase())?`<article><button onclick="detail(${i})">${photo(i)}<strong>${name}</strong><small>${type}</small><br>${rating(i)}</button><button class="fav" aria-label="Save ${name}" aria-pressed="${state.saved.includes(i)}" onclick="favorite(${i})">${state.saved.includes(i)?'♥':'♡'}</button><div class="row"><b>${money(price)}</b>${btn('+ Add','add('+i+')','active')}</div></article>`:'').join('')||'<p>No scents here yet. '+btn('Shop all','shop()')+'</p>'}
 function favorite(i){state.saved=state.saved.includes(i)?state.saved.filter(j=>j!==i):[...state.saved,i];save();cards()}
-function modal(title,html){box.classList.toggle("tour",title==="Guest checkout");box.innerHTML=`<div class="row"><h2>${title}</h2>${btn('Close ×','box.close()')}</div>${html}`;if(!box.open)box.showModal()}
+function modal(title,html){box.classList.remove('winter');box.removeAttribute('aria-labelledby');box.classList.toggle("tour",title==="Guest checkout");box.innerHTML=`<div class="row"><h2>${title}</h2>${btn('Close ×','box.close()')}</div>${html}`;if(!box.open)box.showModal()}
 
 const infoLinks=['Shipping & pickup','Returns & refunds','Shipping policy','Privacy policy','Terms & conditions']
 function storeFooter(){return '<footer><div class="wrap"><strong>'+esc(s.name)+'</strong>'+btn('Shop all','shop()')+btn('Contact us','contact()')+infoLinks.map((title,i)=>btn(title,'showInfo('+i+')')).join('')+'</div></footer>'}
@@ -81,19 +83,31 @@ const shipping=['Domestic shipping','International shipping','Store pickup'],pay
 function checkout(){
 const price=n=>money(n,s.currency),fees=[+s.rate,45,0]
 const choices=(label,name,list,selected)=>'<fieldset><legend>'+label+'</legend>'+list.map((title,i)=>'<label><input type="radio" name="'+name+'" value="'+i+'" '+(i===selected?'checked':'')+'><bdi>'+title+'</bdi>'+(name==='delivery'?'<span>'+(fees[i]?price(fees[i]):'Free')+'</span>':'')+'</label>').join('')+'</fieldset>'
-modal('Guest checkout','<p>Sample order in '+s.currency+' · No payment will be taken.</p>'+choices('Delivery','delivery',shipping,0)+choices('Payment','payment',payments,Math.max(0,payments.indexOf(s.pay)))+'<div class="row line">Items <b>'+price(total())+'</b></div><div class="row line">Delivery <b id="fee"></b></div><button class="cta" id="submitOrder"></button>')
+modal('Guest checkout','<p>Sample order in '+s.currency+' · No payment will be taken.</p>'+choices('Delivery','delivery',shipping,0)+choices('Payment','payment',payments,Math.max(0,payments.indexOf(s.pay)))+'<form class="code"><input aria-label="Discount code" placeholder="Discount code" maxlength="30" autocomplete="off"><button>Apply</button></form><p role="status" id="couponMsg"></p><div class="row line">Items <b>'+price(total())+'</b></div><div class="row line">Delivery <b id="fee"></b></div><button class="cta" id="submitOrder"></button>')
 const refresh=()=>{
 const route=+box.querySelector('[name=delivery]:checked').value,method=+box.querySelector('[name=payment]:checked').value,fee=fees[route],cash=route===2?'Cash at pickup':payments[0]
 box.querySelector('[name=payment] + bdi').textContent=cash
 box.querySelector('#fee').textContent=fee?price(fee):'Free'
 let submit=box.querySelector('#submitOrder')
-submit.textContent='Place demo order · '+price(total()+fee)
-submit.onclick=()=>order(fee,shipping[route]+' · '+(method?payments[method]:cash))
+const discount=state.winter?total()/10:0
+box.querySelector('#couponMsg').textContent=discount?'WINTER26 · 10% off items · −'+price(discount):''
+box.querySelector('.code input').value=discount?'WINTER26':''
+box.querySelector('.code input').readOnly=!!discount
+box.querySelector('.code button').textContent=discount?'Remove':'Apply'
+submit.textContent='Place demo order · '+price(total()+fee-discount)
+submit.onclick=()=>order(fee,shipping[route]+' · '+(method?payments[method]:cash)+(discount?' · WINTER26 −'+price(discount):''),discount)
+}
+box.querySelector('.code').onsubmit=e=>{
+e.preventDefault()
+if(state.winter)state.winter=false
+else if(box.querySelector('.code input').value.trim().toUpperCase()==='WINTER26')state.winter=true
+else{box.querySelector('#couponMsg').textContent='Code not recognised. Try WINTER26.';return}
+save();refresh()
 }
 box.querySelectorAll('fieldset').forEach(el=>el.onchange=refresh);refresh()
 }
-function order(f,summary){if(!count())return;state.orders.unshift([count(),total()+f,state.cart.slice(),summary]);state.cart.fill(0);save();page();modal('Order simulated','<p>'+esc(summary)+'</p><p>Your bag is clear. See the order in the owner dashboard.</p>'+btn('View dashboard',"page('dashboard')",'cta'))}
-function resetDemo(){modal('Reset this demo?','Clear this tab’s sample orders, preferences, saved items and bag.'+btn('Reset demo','sessionStorage.removeItem(key);location.reload()','cta'))}
+function order(f,summary,discount){if(!count())return;state.orders.unshift([count(),Math.round((total()+f-discount)*100)/100,state.cart.slice(),summary]);state.cart.fill(0);state.winter=false;save();page();modal('Order simulated','<p>'+esc(summary)+'</p><p>Your bag is clear. See the order in the owner dashboard.</p>'+btn('View dashboard',"page('dashboard')",'cta'))}
+function resetDemo(){modal('Reset this demo?','Clear this tab’s sample orders, preferences, saved items and bag. The welcome offer will appear again.'+btn('Reset demo','resetOffer();sessionStorage.removeItem(key);location.reload()','cta'))}
 
 
 
@@ -127,6 +141,25 @@ function closeRates(){document.querySelector('.locale details')?.removeAttribute
 document.addEventListener('click',e=>{if(!e.target.closest('.locale'))closeRates()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRates()})
 
+
+const offerKey='scentWinter26Seen'
+function resetOffer(){
+document.cookie=offerKey+'=; Max-Age=0; SameSite=Lax'
+try{localStorage.removeItem(offerKey)}catch{}
+sessionStorage.removeItem(offerKey)
+}
+function winterOffer(){
+if(document.cookie.split('; ').includes(offerKey+'=1')||sessionStorage.getItem(offerKey))return
+try{if(localStorage.getItem(offerKey))return}catch{}
+box.className='winter'
+box.setAttribute('aria-labelledby','saleTitle')
+box.innerHTML='<div class="offer"><img src="3.jpg" alt="Amber Woods reed diffuser on natural wood"><section><div class="flake" aria-hidden="true">❄</div><div class="tag">Scent Demo · Seasonal offer</div><h2 id="saleTitle">Winter Sale</h2><p>Use code <strong>WINTER26</strong><br>for <b>10% off</b> every scent.</p><button class="cta" onclick="claim()">Apply 10% & shop →</button><small>Demo offer · Excludes delivery</small></section><button class="dismiss" aria-label="Close promotion" onclick="box.close()">×</button></div>'
+box.showModal()
+document.cookie=offerKey+'=1; Max-Age=31536000; SameSite=Lax'
+if(!document.cookie.includes(offerKey+'=1')){try{localStorage.setItem(offerKey,'1')}catch{sessionStorage.setItem(offerKey,'1')}}
+}
+function claim(){state.winter=true;save();shop()}
+
 const openIds=['dashboard','information','design','setup'],steps=['Business','Branding','Preferences','Delivery','Payments','Policies','Review','Finish']
 function cms(){return `<div class="cms"><aside><small>Grey options are available in the full system only.</small>${groups.map(([g,,links],i)=>`<details ${i===0||i===4?'open':''}><summary>${g}</summary>${links.slice().sort((a,b)=>+openIds.includes(b[0])-+openIds.includes(a[0])).map(([id,n])=>openIds.includes(id)?btn(n,"page('"+id+"')",id===area?'active':''):`<button disabled>${n}${id==='operations'?'<br><small>Monthly & annual PDF · CSV</small>':''}</button>`).join('')}</details>`).join('')}</aside><main></main></div>`}
 function dashboard(){let orders=[...state.orders,[2,148],[1,95],[3,119]],sum=orders.reduce((a,o)=>a+o[1],0),qty=orders.reduce((a,o)=>a+o[0],0)
@@ -149,4 +182,5 @@ preview();form.oninput=e=>{let k=e.target.name;d[k]=e.target.value;if(k==='theme
 form.onsubmit=e=>{e.preventDefault();if(!last){step++;panel()}else{if(d.currency!==s.currency)state.orders=[];state.s=s=d;save();slide=0;query='';filter=-1;page()}}
 if(innerWidth<721)main.scrollIntoView()}
 page()
+winterOffer()
 </script></html>
